@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dns.google https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://stac.overturemaps.org https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com https://api.ratings.food.gov.uk https://data.cityofnewyork.us; style-src 'self' 'sha256-XxDZO0tH3oaDCTDUy8bvfMs5fUwzN+yqJHeEexnfMDI=' https://fonts.googleapis.com; frame-src blob:; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Client Hunter — Find local businesses with no website</title>
+<meta name="description" content="Find businesses with no website, prepare a personal message and track follow-ups. Free to use with no account or API key.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Client Hunter by MF Developers">
+<meta property="og:description" content="Search any city for businesses with no website. Prepare messages and track follow-ups for free.">
+<meta property="og:url" content="https://maqsoodfareed41-gif.github.io/client-hunter-live/">
+<meta property="og:image" content="https://maqsoodfareed41-gif.github.io/client-hunter-live/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Client Hunter and a map of restaurant listings in Lahore">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 9l1-6m5 6-1-6M9 21v-6h6v6"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.2 16.2 5 5"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4.5Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+</svg>
+<a class="skip" href="#city">Skip to search</a>
+<header>
+<div class="wrap top">
+<a class="brand" href="#search"><img src="icon.svg" width="38" height="38" alt="">Client Hunter</a>
+<nav id="navigation" aria-label="Main">
+<a href="#how">How it works</a>
+<a href="#rules">Before you send</a>
+<a href="https://mfdevelopers.tech" target="_blank" rel="noopener noreferrer">MF Developers <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+</nav>
+<div class="utilities">
+<button id="saved" aria-controls="tool"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>My list<span id="due" hidden></span></button>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+<path class="moon" d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg>
+</button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<section class="wrap hero" id="search" aria-labelledby="title">
+<div class="pitch">
+<h1 id="title">Find your next<br><span>local <em>client.<svg viewBox="0 0 210 21" aria-hidden="true"><path d="M3 17Q84-9 204 9Q211 11 205 14Q116 5 5 21Q-1 21 3 17" fill="#ff8035"/></svg></em></span></h1>
+<p>Find businesses with <strong>no website</strong> in any city, then send a message and a demo website made for them.</p>
+<form id="hunt">
+<label for="city">City and country
+<span class="input"><svg class="i" aria-hidden="true"><use href="#location"/></svg><input id="city" name="city" dir="auto" value="Lahore, Pakistan" required maxlength="100" autocomplete="off" enterkeyhint="search" list="cities"></span>
+<datalist id="cities"><option value="Lahore, Pakistan"><option value="Karachi, Pakistan"><option value="Islamabad, Pakistan"><option value="Rawalpindi, Pakistan"><option value="Faisalabad, Pakistan"><option value="Multan, Pakistan"><option value="Peshawar, Pakistan"><option value="Sialkot, Pakistan"><option value="Gujranwala, Pakistan"><option value="Hyderabad, Pakistan"><option value="Quetta, Pakistan"><option value="Dubai, United Arab Emirates"><option value="Riyadh, Saudi Arabia"><option value="Doha, Qatar"><option value="Manchester, United Kingdom"><option value="Birmingham, United Kingdom"><option value="Toronto, Canada"><option value="Sydney, Australia"></datalist>
+</label>
+<label for="niche">Business type
+<span class="input"><svg class="i" aria-hidden="true"><use href="#shop"/></svg><select id="niche" name="niche"></select><svg class="i chevron" aria-hidden="true"><use href="#down"/></svg></span>
+</label>
+<div class="pair">
+<label for="radius">Distance
+<span class="input plain"><select id="radius" name="radius"><option value="0">Whole city</option><option value="2">Within 2 km</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option></select><svg class="i chevron" aria-hidden="true"><use href="#down"/></svg></span>
+</label>
+<button type="button" id="near"><svg class="i" aria-hidden="true"><use href="#location"/></svg>Near me</button>
+</div>
+<button id="go" class="primary"><svg class="i" aria-hidden="true"><use href="#magnify"/></svg><span>Search</span></button>
+</form>
+<ul class="perks">
+<li><svg class="i" aria-hidden="true"><use href="#tick"/></svg>Free to use</li>
+<li><svg class="i" aria-hidden="true"><use href="#tick"/></svg>No account</li>
+<li><svg class="i" aria-hidden="true"><use href="#tick"/></svg>No API key</li>
+</ul>
+<p id="state" role="status"></p>
+<noscript>Enable JavaScript to search the map and view your saved list.</noscript>
+</div>
+<figure aria-labelledby="cap">
+<div id="plot">
+<svg id="map" role="img" aria-label="Business locations" tabindex="0" aria-describedby="instructions"></svg>
+<p class="sr" id="instructions">Use plus and minus to zoom, arrow keys to move and Home to fit all locations.</p>
+<div class="place"><svg class="i" aria-hidden="true"><use href="#location"/></svg><div><b id="place" dir="auto">Lahore, Pakistan</b><span id="category">Restaurants</span></div></div>
+<div class="controls">
+<button aria-label="Zoom in" id="plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<button aria-label="Zoom out" id="minus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button aria-label="Fit all locations" title="Fit all locations" id="fit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</div>
+<span id="stamp"></span>
+<p id="mapnote" hidden></p>
+</div>
+<figcaption id="cap">Loading the example map…</figcaption>
+</figure>
+</section>
+<section class="wrap" id="tool" hidden aria-labelledby="found">
+<div class="bar">
+<div class="tabs">
+<button id="tabres" aria-pressed="true">Results</button>
+<button id="tabmine" aria-pressed="false">My list</button>
+</div>
+<button id="csv"><svg class="i" aria-hidden="true"><use href="#download"/></svg>Download CSV</button>
+</div>
+<h2 id="found" tabindex="-1"></h2>
+<p id="context" dir="auto"></p>
+<p role="alert" id="storage"></p>
+<details id="me">
+<summary><svg class="i" aria-hidden="true"><use href="#user"/></svg>Sender details <b id="mename" dir="auto"></b><svg class="i" aria-hidden="true"><use href="#down"/></svg></summary>
+<form id="meform">
+<label for="name">Your name<input id="name" dir="auto" maxlength="60" required autocomplete="name"></label>
+<label for="company">Company<input id="company" dir="auto" maxlength="60" required autocomplete="organization"></label>
+<label for="website">Website (optional)<input id="website" maxlength="100" inputmode="url" autocomplete="url"></label>
+<label for="offer">Your offer (optional)<input id="offer" dir="auto" maxlength="160" placeholder="One line added to every message"></label>
+<button class="primary">Save details</button>
+</form>
+<p>Saved in this browser. Your details are used in your drafts.</p>
+</details>
+<div id="tools">
+<label for="find">Find by name<input id="find" type="search" dir="auto" maxlength="60" autocomplete="off"></label>
+<label for="kind">Website<select id="kind"><option value="none">None found</option><option value="maybe">Possible website</option><option value="has">Has a website</option></select></label>
+<label for="stage">Status<select id="stage"></select></label>
+<label for="only">Contact<select id="only"><option value="">Any contact</option><option value="mobile">Mobile number</option><option value="email">Email</option><option value="social">Social page</option><option value="new">New listings</option><option value="just">Newly registered</option><option value="fresh">Not in My list</option></select></label>
+<label for="order">Sort by<select id="order"><option value="score">Best score</option><option value="need">Needs a website most</option><option value="new">Newest first</option><option value="name">Name</option></select></label>
+</div>
+<div id="deal"><p id="dealnote"></p><button id="more"></button><div id="next" class="row"></div></div>
+<p id="live" class="meta" role="status"></p>
+<div class="work"><ul id="list" aria-label="Businesses"></ul><article id="detail" tabindex="-1" aria-label="Selected business"></article></div>
+<div id="safe"><p>Your list lives only in this browser. Keep a backup, or use it to move to another device.</p><div class="row"><button id="backup">Back up list</button><button id="restore">Restore backup</button><input id="file" type="file" accept="application/json,.json" hidden></div></div>
+<p id="notice" class="sr" role="status"></p>
+</section>
+<section id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<ol>
+<li><img src="search.svg" alt="" width="128" height="100"><h3>Search</h3><p>Choose a city or your own area. You get a random mix of businesses you have not seen before.</p></li>
+<li><img src="check.svg" alt="" width="128" height="100"><h3>Check</h3><p>We look for likely website addresses. You check Google before you write.</p></li>
+<li><img src="send.svg" alt="" width="128" height="100"><h3>Send</h3><p>Send a ready message with a demo website that has their own name and details.</p></li>
+<li><img src="follow.svg" alt="" width="128" height="100"><h3>Follow up</h3><p>Mark it contacted. Check My list in 3 days and again 5 days after your first follow-up.</p></li>
+</ol>
+</div>
+</section>
+<section class="wrap rules" id="rules">
+<div><h2>Before you send</h2><p>Nothing is sent automatically. Your sender details and list stay in this browser. To check for websites, likely web addresses are looked up through Google DNS. Map services receive your search, or your approximate location if you use Near me.</p></div>
+<ul>
+<li>Send one personal message at a time.</li>
+<li>Respect a “no”. Mark the business as opted-out and stop.</li>
+<li>Get agreement from UK sole traders before emailing or texting. Check local rules wherever you work.</li>
+<li>Only promise what you can deliver. A demo website is a sample, so say so.</li>
+</ul>
+</section>
+<section class="hire">
+<div class="wrap"><div><h2>Need the website built?</h2><p>MF Developers in Lahore, Pakistan builds websites, online stores and AI automation.</p></div>
+<a class="btn" href="https://mfdevelopers.tech" target="_blank" rel="noopener noreferrer">Visit MF Developers <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+</main>
+<dialog id="preview" aria-label="Demo website preview"><form method="dialog"><b>Demo preview</b><button>Close</button></form><iframe id="frame" title="Demo website" sandbox="allow-popups allow-scripts"></iframe></dialog>
+<footer class="wrap">
+<p>Made by <a href="https://mfdevelopers.tech">MF Developers</a></p>
+<p><a href="https://www.openstreetmap.org/copyright">Business data © OpenStreetMap contributors</a> (ODbL) and <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a><br>New UK food businesses: Food Standards Agency, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>. New York: NYC Open Data<br>Map © OpenStreetMap contributors via <a href="https://openfreemap.org/">OpenFreeMap</a> and <a href="https://openmaptiles.org/">OpenMapTiles</a></p>
+</footer>
+</body>
+</html>
